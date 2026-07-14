@@ -39,7 +39,6 @@ export default function Home() {
       <main id="main-content">
         <Hero />
         <Badges />
-        <Testimonials />
         <BrandsSection />
         <CollectionsShowcase />
         <FeaturedCarousel products={products} />
@@ -58,6 +57,7 @@ export default function Home() {
           </div>
         </section>
         <About />
+        <Testimonials />
         <Newsletter />
         <Contact />
       </main>

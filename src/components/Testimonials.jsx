@@ -1,50 +1,462 @@
-const testimonials = [
+import * as React from "react";
+
+/* ----------------------------------------------------------------
+ * ScrollReelTestimonials
+ *
+ * Counter-rotating scroll reel + per-character text rise.
+ * ---------------------------------------------------------------- */
+
+const testimonialsData = [
   {
-    text: 'Pedido llegó en 48h y el perfume es exactamente lo que buscaba. El aroma dura muchísimo. Repetiré seguro.',
-    author: 'Carlos M.',
-    rating: 5,
-    product: 'Club de Nuit Intense Man',
+    quote: "Pedido llegó en 48h y el perfume es exactamente lo que buscaba. El aroma dura muchísimo. Repetiré seguro.",
+    author: "Carlos M.",
+    image: "https://i.pravatar.cc/120?img=1",
   },
   {
-    text: 'Compré Khamrah por recomendación y es una locura. Todos me preguntan qué perfume llevo. Muy recomendable.',
-    author: 'Laura G.',
-    rating: 5,
-    product: 'Khamrah',
+    quote: "Compré Khamrah por recomendación y es una locura. Todos me preguntan qué perfume llevo. Muy recomendable.",
+    author: "Laura G.",
+    image: "https://i.pravatar.cc/120?img=5",
   },
   {
-    text: 'Primera vez que compraba aquí y la experiencia fue genial. El envío rápido y el precio imbatible.',
-    author: 'Miguel Á.',
-    rating: 5,
-    product: 'Fakhar Men Black',
+    quote: "Primera vez que compraba aquí y la experiencia fue genial. El envío rápido y el precio imbatible.",
+    author: "Miguel Á.",
+    image: "https://i.pravatar.cc/120?img=3",
   },
   {
-    text: 'Me encanta Bright Peach. Es dulce pero no empalagoso. Ideal para el día a día. Volveré a por más.',
-    author: 'Ana P.',
-    rating: 4,
-    product: 'Bright Peach',
+    quote: "Me encanta Bright Peach. Es dulce pero no empalagoso. Ideal para el día a día. Volveré a por más.",
+    author: "Ana P.",
+    image: "https://i.pravatar.cc/120?img=9",
   },
-]
+];
+
+const CELL = 121.33;
+const GAP = 8;
+const STEP = 3 * (CELL + GAP);
+
+const EXIT_MS = 240;
+const SLIDE_MS = 800;
+const EASE_INOUT = "cubic-bezier(0.65,0,0.35,1)";
+
+const FEATURED_SHADOW =
+  "0 1.008px 0.705px -0.563px rgba(0,0,0,0.18), 0 2.389px 1.672px -1.125px rgba(0,0,0,0.17), 0 4.357px 3.05px -1.688px rgba(0,0,0,0.17), 0 7.244px 5.07px -2.25px rgba(0,0,0,0.16), 0 11.698px 8.188px -2.813px rgba(0,0,0,0.15), 0 19.148px 13.404px -3.375px rgba(0,0,0,0.13), 0 32.972px 23.08px -3.938px rgba(0,0,0,0.09), 0 60px 42px -4.5px rgba(0,0,0,0.02), inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(0,0,0,0.6)";
+
+/* Blurred placeholder cell */
+function Cell() {
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        width: CELL,
+        height: CELL,
+        flexShrink: 0,
+        borderRadius: 12,
+        border: '1px solid var(--border)',
+        background: 'linear-gradient(to bottom, var(--surface-hover), var(--surface))',
+        filter: 'blur(1px)',
+        boxShadow: '0 1px 2px rgba(0,0,0,0.05), inset 0 2px 0 rgba(255,255,255,1)',
+      }}
+    />
+  );
+}
+
+/* Featured portrait tile */
+function Featured({ src, alt }) {
+  return (
+    <div
+      style={{
+        width: CELL,
+        height: CELL,
+        flexShrink: 0,
+        borderRadius: 12,
+        overflow: 'hidden',
+        background: 'var(--surface-hover)',
+        position: 'relative',
+        boxShadow: FEATURED_SHADOW,
+      }}
+    >
+      <img
+        src={src}
+        alt={alt ?? ''}
+        loading="lazy"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center 30%',
+        }}
+      />
+      {/* desaturate overlay */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 2,
+          background: 'white',
+          mixBlendMode: 'saturation',
+          pointerEvents: 'none',
+        }}
+      />
+      {/* diagonal gradient sheen */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 3,
+          filter: 'blur(6px)',
+          mixBlendMode: 'overlay',
+          pointerEvents: 'none',
+          background:
+            "linear-gradient(220.99deg, rgba(108,92,255,0) 32%, rgb(108,92,255) 41%, rgb(173,177,255) 47%, rgba(130,189,237,0.57) 54%, rgba(130,189,237,0) 65%)",
+        }}
+      />
+    </div>
+  );
+}
+
+/* Per-character text animation */
+function Chars({ text, startIndex, staggerMs }) {
+  let idx = startIndex;
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, wi) => {
+        const wordSpan = (
+          <span style={{ display: 'inline-block', whiteSpace: 'nowrap' }}>
+            {Array.from(word).map((ch, ci) => {
+              const delay = idx * staggerMs;
+              idx++;
+              return (
+                <span
+                  key={ci}
+                  className="scroll-reel-char"
+                  style={{ animationDelay: `${delay}ms` }}
+                >
+                  {ch}
+                </span>
+              );
+            })}
+          </span>
+        );
+        if (wi < words.length - 1) idx++;
+        return (
+          <React.Fragment key={wi}>
+            {wordSpan}
+            {wi < words.length - 1 ? " " : null}
+          </React.Fragment>
+        );
+      })}
+    </>
+  );
+}
 
 export default function Testimonials() {
+  const testimonials = testimonialsData;
+  const [index, setIndex] = React.useState(0);
+  const [displayIndex, setDisplayIndex] = React.useState(0);
+  const [exiting, setExiting] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
+  const animating = React.useRef(false);
+  const timeouts = React.useRef([]);
+  const autoPlayRef = React.useRef(null);
+
+  const count = testimonials.length;
+
+  React.useEffect(() => {
+    const raf = requestAnimationFrame(() =>
+      requestAnimationFrame(() => setMounted(true))
+    );
+    return () => {
+      cancelAnimationFrame(raf);
+      timeouts.current.forEach(clearTimeout);
+    };
+  }, []);
+
+  // Auto-play: cambia cada 5 segundos
+  React.useEffect(() => {
+    autoPlayRef.current = setInterval(() => {
+      if (!animating.current) {
+        const next = (index + 1) % count;
+        animating.current = true;
+
+        setIndex(next);
+        setExiting(true);
+
+        timeouts.current.push(
+          setTimeout(() => {
+            setDisplayIndex(next);
+            setExiting(false);
+          }, EXIT_MS)
+        );
+        timeouts.current.push(
+          setTimeout(() => {
+            animating.current = false;
+          }, SLIDE_MS)
+        );
+      }
+    }, 5000);
+
+    return () => clearInterval(autoPlayRef.current);
+  }, [index, count]);
+
+  const paginate = React.useCallback(
+    (dir) => {
+      if (animating.current) return;
+      // Reiniciar auto-play al hacer clic en flechas
+      clearInterval(autoPlayRef.current);
+      autoPlayRef.current = setInterval(() => {
+        if (!animating.current) {
+          const next = (index + 1) % count;
+          animating.current = true;
+
+          setIndex(next);
+          setExiting(true);
+
+          timeouts.current.push(
+            setTimeout(() => {
+              setDisplayIndex(next);
+              setExiting(false);
+            }, EXIT_MS)
+          );
+          timeouts.current.push(
+            setTimeout(() => {
+              animating.current = false;
+            }, SLIDE_MS)
+          );
+        }
+      }, 5000);
+
+      const next = index + dir;
+      if (next < 0 || next >= count) return;
+      animating.current = true;
+
+      setIndex(next);
+      setExiting(true);
+
+      timeouts.current.push(
+        setTimeout(() => {
+          setDisplayIndex(next);
+          setExiting(false);
+        }, EXIT_MS)
+      );
+      timeouts.current.push(
+        setTimeout(() => {
+          animating.current = false;
+        }, SLIDE_MS)
+      );
+    },
+    [index, count]
+  );
+
+  const onKeyDown = (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); paginate(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); paginate(-1); }
+  };
+
+  const middleItems = React.useMemo(() => {
+    const items = [];
+    for (let i = 0; i < 3; i++) items.push({ type: "cell" });
+    testimonials.forEach((_, i) => {
+      items.push({ type: "featured", i });
+      if (i < count - 1) {
+        items.push({ type: "cell" }, { type: "cell" });
+      }
+    });
+    for (let i = 0; i < 3; i++) items.push({ type: "cell" });
+    return items;
+  }, [testimonials, count]);
+
+  const sideCellCount = 4 + 2 * count;
+  const centerIdx = (count - 1) / 2;
+  const middleY = (centerIdx - index) * STEP;
+  const sideY = -middleY;
+
+  const colStyle = (y) => ({
+    transform: `translateY(${y}px)`,
+    transition: mounted ? `transform ${SLIDE_MS}ms ${EASE_INOUT}` : "none",
+  });
+
+  const current = testimonials[displayIndex];
+
   return (
-    <section className="testimonials">
+    <section className="testimonials" style={{ borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
       <div className="container">
-        <h2 className="testimonials-title">Lo que dicen nuestros <span>clientes</span></h2>
-        <div className="testimonials-grid">
-          {testimonials.map((t, i) => (
-            <blockquote key={i} className="testimonial-card">
-              <div className="testimonial-stars">
-                {'★'.repeat(t.rating)}{'☆'.repeat(5 - t.rating)}
+        <h2 className="testimonials-title" style={{ marginBottom: '2rem' }}>
+          Lo que dicen nuestros <span>clientes</span>
+        </h2>
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Testimonios"
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          style={{
+            display: 'flex',
+            width: '100%',
+            maxWidth: 1060,
+            margin: '0 auto',
+            flexDirection: 'column',
+            gap: 10,
+            borderRadius: 12,
+            border: '1px solid var(--border)',
+            background: 'var(--surface)',
+            boxShadow: 'inset 0 2px 0 rgba(255,255,255,1)',
+            outline: 'none',
+            overflow: 'hidden',
+            minHeight: 320,
+          }}
+          onFocus={(e) => { e.currentTarget.style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,1), 0 0 0 2px var(--accent)'; }}
+          onBlur={(e) => { e.currentTarget.style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,1)'; }}
+        >
+          {/* Reel section */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'relative',
+              height: 224,
+              width: '100%',
+              flexShrink: 0,
+              overflow: 'hidden',
+              WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+              maskImage: 'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%)',
+              WebkitMaskComposite: 'source-in',
+              maskComposite: 'intersect',
+            }}
+          >
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+              {/* Left column */}
+              <div
+                style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, willChange: 'transform', ...colStyle(sideY) }}
+              >
+                {Array.from({ length: sideCellCount }).map((_, i) => (
+                  <Cell key={i} />
+                ))}
               </div>
-              <p className="testimonial-text">"{t.text}"</p>
-              <div className="testimonial-footer">
-                <span className="testimonial-author">{t.author}</span>
-                <span className="testimonial-product">{t.product}</span>
+
+              {/* Middle column */}
+              <div
+                style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, willChange: 'transform', ...colStyle(middleY) }}
+              >
+                {middleItems.map((item, i) =>
+                  item.type === "featured" ? (
+                    <Featured key={i} src={testimonials[item.i].image} />
+                  ) : (
+                    <Cell key={i} />
+                  )
+                )}
               </div>
-            </blockquote>
-          ))}
+
+              {/* Right column */}
+              <div
+                style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, willChange: 'transform', ...colStyle(sideY) }}
+              >
+                {Array.from({ length: sideCellCount }).map((_, i) => (
+                  <Cell key={i} />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Content section */}
+          <div style={{ display: 'flex', flex: 1, flexDirection: 'column', justifyContent: 'space-between', padding: '1.75rem 1.25rem', minWidth: 0 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+              <svg style={{ display: 'block', width: 48, height: 48, color: 'var(--text-muted)', opacity: 0.4 }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M4.58 17.32C3.55 16.23 3 15 3 13.01c0-3.5 2.46-6.64 6.03-8.19l.9 1.38c-3.34 1.8-4 4.15-4.25 5.62.54-.28 1.24-.38 1.93-.31 1.8.17 3.23 1.65 3.23 3.49a3.5 3.5 0 0 1-3.5 3.5c-1.07 0-2.1-.49-2.75-1.18zm10 0C13.55 16.23 13 15 13 13.01c0-3.5 2.46-6.64 6.03-8.19l.9 1.38c-3.34 1.8-4 4.15-4.25 5.62.54-.28 1.24-.38 1.93-.31 1.8.17 3.23 1.65 3.23 3.49a3.5 3.5 0 0 1-3.5 3.5c-1.07 0-2.1-.49-2.75-1.18z" />
+              </svg>
+
+              {/* Text stage */}
+              <div style={{ position: 'relative', width: '100%', maxWidth: 390, overflow: 'hidden' }} aria-live="polite">
+                {/* Invisible sizing copy */}
+                <div aria-hidden="true" style={{ visibility: 'hidden', display: 'flex', flexDirection: 'column', gap: 19, minHeight: 140 }}>
+                  <p style={{ margin: 0, fontSize: '1.125rem', fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.02em', color: 'var(--text)' }}>{current.quote}</p>
+                  <p style={{ margin: 0, fontSize: '0.875rem', fontWeight: 500, lineHeight: 1.3, color: 'var(--text-secondary)' }}>{current.author}</p>
+                </div>
+                <div
+                  key={displayIndex}
+                  style={{
+                    position: 'absolute',
+                    inset: '0 auto auto 0',
+                    right: 0,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 19,
+                    willChange: 'transform, opacity',
+                    ...(exiting ? { opacity: 0, transform: 'translateY(-8px)', transition: 'opacity 0.24s ease, transform 0.24s ease' } : {}),
+                  }}
+                >
+                  <p style={{ margin: 0, fontSize: '1.125rem', fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.02em', color: 'var(--text)' }}>
+                    <Chars text={current.quote} startIndex={0} staggerMs={6} />
+                  </p>
+                  <p style={{ margin: 0, fontSize: '0.875rem', fontWeight: 500, lineHeight: 1.3, color: 'var(--text-secondary)' }}>
+                    <Chars text={current.author} startIndex={current.quote.length + 6} staggerMs={6} />
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Controls */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: '1.5rem' }}>
+              <button
+                type="button"
+                onClick={() => paginate(-1)}
+                disabled={index === 0}
+                aria-label="Anterior testimonio"
+                style={{
+                  display: 'grid',
+                  width: 28,
+                  height: 28,
+                  placeItems: 'center',
+                  borderRadius: '50%',
+                  border: '1px solid rgba(0,0,0,0.15)',
+                  background: 'transparent',
+                  color: 'var(--text)',
+                  cursor: index === 0 ? 'default' : 'pointer',
+                  opacity: index === 0 ? 0.4 : 1,
+                  transition: 'opacity 0.2s, transform 0.2s',
+                  padding: 0,
+                  outline: 'none',
+                }}
+                onMouseEnter={(e) => { if (index !== 0) { e.currentTarget.style.transform = 'scale(1.08)'; e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.color = 'var(--accent)'; }}}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; e.currentTarget.style.color = ''; }}
+              >
+                <svg style={{ width: 12, height: 12, opacity: 0.7 }} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7.5 2.5 3.5 6l4 3.5" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={() => paginate(1)}
+                disabled={index === count - 1}
+                aria-label="Siguiente testimonio"
+                style={{
+                  display: 'grid',
+                  width: 28,
+                  height: 28,
+                  placeItems: 'center',
+                  borderRadius: '50%',
+                  border: '1px solid rgba(0,0,0,0.15)',
+                  background: 'transparent',
+                  color: 'var(--text)',
+                  cursor: index === count - 1 ? 'default' : 'pointer',
+                  opacity: index === count - 1 ? 0.4 : 1,
+                  transition: 'opacity 0.2s, transform 0.2s',
+                  padding: 0,
+                  outline: 'none',
+                }}
+                onMouseEnter={(e) => { if (index !== count - 1) { e.currentTarget.style.transform = 'scale(1.08)'; e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.color = 'var(--accent)'; }}}
+                onMouseLeave={(e) => { e.currentTarget.style.transform = ''; e.currentTarget.style.borderColor = ''; e.currentTarget.style.color = ''; }}
+              >
+                <svg style={{ width: 12, height: 12, opacity: 0.7 }} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m4.5 2.5 4 3.5-4 3.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-  )
+  );
 }
