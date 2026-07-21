@@ -161,7 +161,7 @@ export default function ProductDetailPage() {
       <main id="main-content">
       <section className="shop" style={{ paddingTop: '2rem' }}>
         <div className="container">
-          <Link to="/tienda" className="btn btn-outline" style={{ marginBottom: '2rem', display: 'inline-flex' }}>
+          <Link to="/tienda" className="btn btn-primary" style={{ marginBottom: '2rem', display: 'inline-flex' }}>
             ← Volver a tienda
           </Link>
 
@@ -188,16 +188,6 @@ export default function ProductDetailPage() {
               >
                 {product.isNew && <span className="card-badge card-badge-new" style={{ position: 'absolute', top: '1rem', left: '1rem', zIndex: 2 }}>Nuevo</span>}
                 {discount > 0 && <span className="card-badge card-badge-discount" style={{ position: 'absolute', top: '1rem', right: '1rem', zIndex: 2 }}>-{discount}%</span>}
-                {lowStock && (
-                  <div style={{ position: 'absolute', bottom: '1rem', left: '1rem', right: '1rem', zIndex: 2 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', padding: '0.4rem 0.75rem', borderRadius: 'var(--radius-sm)' }}>
-                      <div style={{ flex: 1, height: '4px', background: 'rgba(255,255,255,0.15)', borderRadius: '2px', overflow: 'hidden' }}>
-                        <div style={{ width: `${(product.stock / 5) * 100}%`, height: '100%', background: product.stock <= 2 ? '#ef4444' : '#f59e0b', borderRadius: '2px' }} />
-                      </div>
-                      <span style={{ fontSize: '0.75rem', color: '#fff', fontWeight: 600 }}>Quedan {product.stock}</span>
-                    </div>
-                  </div>
-                )}
                 <motion.img
                   key={selectedImage}
                   src={gallery[selectedImage]}
@@ -336,12 +326,6 @@ export default function ProductDetailPage() {
 
               <NotesPyramid notes={product.notes} />
 
-              {/* Stock info */}
-              {product.stock !== undefined && (
-                <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: product.stock <= 2 ? '#ef4444' : product.stock <= 5 ? '#f59e0b' : '#22c55e', fontWeight: 500 }}>
-                  {product.stock <= 2 ? '⚠️ Quedan muy pocas unidades' : product.stock <= 5 ? `⚡ Solo quedan ${product.stock} unidades` : '✅ En stock'}
-                </div>
-              )}
 
               {/* Action buttons */}
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>

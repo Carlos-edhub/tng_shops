@@ -208,7 +208,7 @@ const products = [
     ],
   },
 
-  // ==================== MUJER (10 - Fichas actualizadas) ====================
+  // ==================== MUJER (10) ====================
   {
     id: 21,
     name: 'Khamrah',
@@ -216,7 +216,7 @@ const products = [
     price: 39.99,
     originalPrice: 49.99,
     image: '/images/productos/lattafa_khamrah/bottle.png',
-    category: 'Unisex',
+    category: 'Mujer',
     brand: 'Lattafa',
     family: 'Oriental Especiada',
     intensity: 4,
@@ -279,7 +279,7 @@ const products = [
     price: 18.99,
     originalPrice: 28.99,
     image: '/images/productos/lattafa_raghba/bottle.png',
-    category: 'Unisex',
+    category: 'Mujer',
     brand: 'Lattafa',
     family: 'Oriental Vainilla',
     intensity: 4,
@@ -299,7 +299,7 @@ const products = [
     price: 29.99,
     originalPrice: 39.99,
     image: '/images/productos/lattafa_la_charmante/bottle.png',
-    category: 'Unisex',
+    category: 'Mujer',
     brand: 'Lattafa (Maison Alhambra)',
     family: 'Floral Frutal Gourmand',
     intensity: 3,
@@ -320,7 +320,7 @@ const products = [
     price: 31.99,
     originalPrice: 43.99,
     image: '/images/productos/lattafa_bade_al_oud_amethyst/bottle.png',
-    category: 'Unisex',
+    category: 'Mujer',
     brand: 'Lattafa',
     family: 'Oriental Vainilla',
     intensity: 5,

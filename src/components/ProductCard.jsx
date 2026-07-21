@@ -76,21 +76,9 @@ export default function ProductCard({ product, index = 0, compact = false }) {
               addToast(isFavorite ? 'Eliminado de favoritos' : 'Añadido a favoritos', 'success');
             }}
             aria-label={isFavorite ? 'Eliminar de favoritos' : 'Añadir a favoritos'}
-            style={{ right: discount > 0 ? '3.5rem' : '0.4rem' }}
           >
             {isFavorite ? '❤️' : '🤍'}
           </button>
-          {lowStock && !product.isNew && (
-            <div className="stock-indicator">
-              <div className="stock-bar">
-                <div 
-                  className={`stock-fill ${product.stock <= 2 ? 'low' : ''}`}
-                  style={{ width: `${(product.stock / 5) * 100}%` }}
-                />
-              </div>
-              <span className="stock-text">Quedan {product.stock}</span>
-            </div>
-          )}
           <img
             src={product.image}
             alt={`${product.name} perfume`}
