@@ -141,7 +141,6 @@ export default function ProductDetailPage() {
     .slice(0, 4);
 
   const discount = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
-  const lowStock = product.stock !== undefined && product.stock <= 5;
 
   const productTitle = `${product.name} — ${product.brand}`;
   const productDesc = `${product.description} Precio: ${product.price.toFixed(2)}€. ${product.volume}.`;
@@ -296,7 +295,7 @@ export default function ProductDetailPage() {
                     </div>
                     {product.price >= 30 && (
                       <span style={{ fontSize: '0.65rem', fontWeight: 600, color: '#22c55e', background: 'rgba(34,197,94,0.1)', padding: '0.1rem 0.4rem', borderRadius: '4px', border: '1px solid rgba(34,197,94,0.2)', display: 'inline-block', marginTop: '0.25rem' }}>
-                        🚚 Envío gratis
+                        Envío gratis
                       </span>
                     )}
                   </div>
@@ -326,7 +325,6 @@ export default function ProductDetailPage() {
 
               <NotesPyramid notes={product.notes} />
 
-
               {/* Action buttons */}
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
                 <button
@@ -344,7 +342,7 @@ export default function ProductDetailPage() {
                   onMouseEnter={(e) => { e.target.style.transform = 'translateY(-2px)'; e.target.style.boxShadow = '0 8px 24px rgba(245,158,11,0.3)'; }}
                   onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = 'none'; }}
                 >
-                  🛒 Añadir al carrito
+                  Añadir al carrito
                 </button>
                 <button
                   className="btn btn-whatsapp"
@@ -361,7 +359,7 @@ export default function ProductDetailPage() {
                   onMouseEnter={(e) => { e.target.style.transform = 'translateY(-2px)'; e.target.style.boxShadow = '0 8px 24px rgba(37,211,102,0.3)'; }}
                   onMouseLeave={(e) => { e.target.style.transform = 'translateY(0)'; e.target.style.boxShadow = 'none'; }}
                 >
-                  💬 Comprar por WhatsApp
+                  Comprar por WhatsApp
                 </button>
               </div>
             </motion.div>
@@ -374,7 +372,7 @@ export default function ProductDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h2>⭐ Valoraciones</h2>
+            <h2>Valoraciones</h2>
             <div className="reviews-summary">
               <span className="reviews-avg">{avgRating}</span>
               <div>
@@ -408,13 +406,11 @@ export default function ProductDetailPage() {
               <div className="related-grid">
                 {related.map((p) => {
                   const dsc = p.originalPrice ? Math.round((1 - p.price / p.originalPrice) * 100) : 0;
-                  const ls = p.stock !== undefined && p.stock <= 5;
                   return (
                     <Link key={p.id} to={`/producto/${p.id}`} className="related-card">
                       <div className="related-card-media">
                         {p.isNew && <span className="card-badge card-badge-new">Nuevo</span>}
                         {dsc > 0 && <span className="card-badge card-badge-discount">-{dsc}%</span>}
-                        {ls && <span className="card-badge card-badge-stock">Quedan {p.stock}</span>}
                         <img src={p.image} alt={p.name} loading="lazy" />
                       </div>
                       <div className="related-card-brand">{p.brand}</div>

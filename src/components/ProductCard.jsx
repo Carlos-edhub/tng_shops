@@ -77,7 +77,7 @@ export default function ProductCard({ product, index = 0, compact = false }) {
             }}
             aria-label={isFavorite ? 'Eliminar de favoritos' : 'Añadir a favoritos'}
           >
-            {isFavorite ? '❤️' : '🤍'}
+            {isFavorite ? '♥' : '♡'}
           </button>
           <img
             src={product.image}

@@ -14,7 +14,6 @@ const products = [
     longevity: 4,
     notes: 'Cuero, ámbar, especias',
     volume: '100ml',
-    stock: 3,
     gallery: [
       '/images/productos/lattafa_fakhar_men_black/bottle.png',
       '/images/productos/lattafa_fakhar_men_black/box.png',
@@ -35,7 +34,6 @@ const products = [
     longevity: 5,
     notes: 'Pimienta negra, tabaco, cuero',
     volume: '100ml',
-    stock: 5,
     gallery: [
       '/images/productos/lattafa_asad/bottle.png',
       '/images/productos/lattafa_asad/box.png',
@@ -55,8 +53,7 @@ const products = [
     intensity: 5,
     longevity: 4,
     notes: 'Bergamota, pimienta rosa, cuero',
-    volume: '105ml',
-    stock: 5,
+    volume: '100ml',
     gallery: [
       '/images/productos/armaf_club_de_nuit_intense_man/bottle.png',
       '/images/productos/armaf_club_de_nuit_intense_man/box.png',
@@ -76,7 +73,7 @@ const products = [
     intensity: 4,
     longevity: 4,
     notes: 'Bergamota, pimienta, cuero',
-    volume: '105ml',
+    volume: '100ml',
     isNew: true,
     gallery: [
       '/images/productos/armaf_club_de_nuit_iconic/bottle.png',
@@ -118,7 +115,6 @@ const products = [
     longevity: 4,
     notes: 'Limón, lavanda, ámbar',
     volume: '100ml',
-    stock: 3,
     gallery: [
       '/images/productos/armaf_hunter_intense/bottle.png',
       '/images/productos/armaf_hunter_intense/box.png',
@@ -139,7 +135,6 @@ const products = [
     longevity: 4,
     notes: 'Pimienta rosa, cuero, tabaco',
     volume: '100ml',
-    stock: 4,
     gallery: [
       '/images/productos/armaf_odyssey_homme/bottle.png',
       '/images/productos/armaf_odyssey_homme/box.png',
@@ -223,7 +218,6 @@ const products = [
     longevity: 5,
     notes: 'Canela, nuez moscada, bergamota, dátiles, praliné, nardos, vainilla, haba tonka, benjuí, mirra',
     volume: '100ml',
-    stock: 1,
     gallery: [
       '/images/productos/lattafa_khamrah/bottle.png',
       '/images/productos/lattafa_khamrah/box.png',
@@ -264,8 +258,7 @@ const products = [
     intensity: 3,
     longevity: 3,
     notes: 'Champán, fresa, naranja tangerina, naranja sanguina, rosa, gardenia, jazmín, ámbar, sándalo, castaña',
-    volume: '80ml',
-    stock: 4,
+    volume: '100ml',
     gallery: [
       '/images/productos/lattafa_haya/bottle.png',
       '/images/productos/lattafa_haya/box.png',
@@ -305,8 +298,7 @@ const products = [
     intensity: 3,
     longevity: 4,
     notes: 'Pimienta rosa, bergamota, mandarina, frutos rojos, cereza, rosa, heliotropo, vainilla, sándalo, almizcle',
-    volume: '80ml',
-    stock: 2,
+    volume: '100ml',
     gallery: [
       '/images/productos/lattafa_la_charmante/bottle.png',
       '/images/productos/lattafa_la_charmante/box.png',
@@ -326,7 +318,7 @@ const products = [
     intensity: 5,
     longevity: 4,
     notes: 'Pimienta rosa, bergamota, rosa turca, rosa búlgara, jazmín, oud, ámbar, vainilla',
-    volume: '80ml',
+    volume: '100ml',
     isNew: true,
     gallery: [
       '/images/productos/lattafa_bade_al_oud_amethyst/bottle.png',
@@ -368,7 +360,6 @@ const products = [
     longevity: 4,
     notes: 'Lichi, bergamota, nuez moscada, rosa turca, vainilla, almizcle, peonía, cachemira, incienso, cedro',
     volume: '100ml',
-    stock: 3,
     gallery: [
       '/images/productos/armaf_club_de_nuit_imperial/bottle.png',
       '/images/productos/armaf_club_de_nuit_imperial/box.png',
@@ -409,7 +400,7 @@ const products = [
     intensity: 3,
     longevity: 4,
     notes: 'Jazmín, durazno, caramelo, ámbar, sándalo, pachulí',
-    volume: '20ml',
+    volume: '100ml',
     isNew: true,
     gallery: [
       '/images/productos/lattafa_yara_moi/bottle.png',
@@ -452,7 +443,7 @@ const products = [
     intensity: 4,
     longevity: 4,
     notes: 'Ámbar gris, bergamota, pachulí',
-    volume: '90ml',
+    volume: '100ml',
     gallery: [
       '/images/productos/armaf_opacity/bottle.png',
       '/images/productos/armaf_opacity/box.png',
