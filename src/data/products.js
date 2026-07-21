@@ -208,11 +208,11 @@ const products = [
     ],
   },
 
-  // ==================== MUJER (10 - Actualizados) ====================
+  // ==================== MUJER (10 - Fichas actualizadas) ====================
   {
     id: 21,
     name: 'Khamrah',
-    description: 'Gourmand oriental unisex que abre con canela y bergamota, evoluciona a un corazón dulce de dátiles y praliné, y se asienta en una base envolvente de vainilla y maderas ambaradas.',
+    description: 'Gourmand oriental unisex que abre con canela y bergamota, evoluciona a un corazón dulce de dátiles y praliné, y se asienta en una base envolvente de vainilla y maderas ambaradas. Perfecto para climas fríos y uso nocturno.',
     price: 39.99,
     originalPrice: 49.99,
     image: '/images/productos/lattafa_khamrah/bottle.png',
@@ -221,7 +221,7 @@ const products = [
     family: 'Oriental Especiada',
     intensity: 4,
     longevity: 5,
-    notes: 'Canela, dátil, praliné, vainilla',
+    notes: 'Canela, nuez moscada, bergamota, dátiles, praliné, nardos, vainilla, haba tonka, benjuí, mirra',
     volume: '100ml',
     stock: 1,
     gallery: [
@@ -233,7 +233,7 @@ const products = [
   {
     id: 23,
     name: 'Yara',
-    description: 'El clásico de la línea Yara: dulce, cremoso y floral-afrutado, con fondo ambarado de vainilla. Versátil para día y noche.',
+    description: 'El clásico de la línea Yara: dulce, cremoso y floral-afrutado, con fondo ambarado de vainilla. Versátil para día y noche, ideal para el uso diario.',
     price: 24.99,
     originalPrice: 34.99,
     image: '/images/productos/lattafa_yara/bottle.png',
@@ -242,7 +242,7 @@ const products = [
     family: 'Floral Frutal Gourmand',
     intensity: 3,
     longevity: 3,
-    notes: 'Orquídea, vainilla, almizcle, frutas tropicales',
+    notes: 'Orquídea, heliotropo, naranja tangerina, frutas tropicales, vainilla, almizcle, sándalo',
     volume: '100ml',
     isNew: true,
     gallery: [
@@ -254,7 +254,7 @@ const products = [
   {
     id: 25,
     name: 'Haya',
-    description: 'Apertura festiva de champán y fresa que da paso a un corazón floral blanco cremoso, con base cálida de ámbar y sándalo.',
+    description: 'Apertura festiva de champán y fresa que da paso a un corazón floral blanco cremoso, cerrando con una base cálida de ámbar y sándalo. Alegre, juvenil y versátil.',
     price: 22.99,
     originalPrice: 32.99,
     image: '/images/productos/lattafa_haya/bottle.png',
@@ -263,7 +263,7 @@ const products = [
     family: 'Floral Afrutado',
     intensity: 3,
     longevity: 3,
-    notes: 'Champán, fresa, gardenia, ámbar, sándalo',
+    notes: 'Champán, fresa, naranja tangerina, naranja sanguina, rosa, gardenia, jazmín, ámbar, sándalo, castaña',
     volume: '80ml',
     stock: 4,
     gallery: [
@@ -275,7 +275,7 @@ const products = [
   {
     id: 26,
     name: 'Raghba',
-    description: 'Uno de los perfumes más icónicos de Lattafa: dulce, denso y con oud protagonista. Gran proyección, ideal para otoño-invierno.',
+    description: 'Uno de los perfumes más icónicos y vendidos de Lattafa: dulce, denso y con oud protagonista. Gran proyección y duración, ideal para otoño-invierno.',
     price: 18.99,
     originalPrice: 28.99,
     image: '/images/productos/lattafa_raghba/bottle.png',
@@ -284,7 +284,7 @@ const products = [
     family: 'Oriental Vainilla',
     intensity: 4,
     longevity: 4,
-    notes: 'Azúcar, incienso, vainilla, oud, almizcle',
+    notes: 'Azúcar, incienso, vainilla, oud, almizcle, sándalo',
     volume: '100ml',
     gallery: [
       '/images/productos/lattafa_raghba/bottle.png',
@@ -295,16 +295,16 @@ const products = [
   {
     id: 27,
     name: 'La Charmante',
-    description: 'Fragancia unisex sofisticada que combina una apertura afrutada-especiada con un corazón floral romántico y una base cremosa.',
+    description: 'Fragancia unisex sofisticada que combina una apertura afrutada-especiada con un corazón floral romántico y una base cremosa de vainilla y maderas suaves.',
     price: 29.99,
     originalPrice: 39.99,
     image: '/images/productos/lattafa_la_charmante/bottle.png',
     category: 'Unisex',
-    brand: 'Lattafa',
+    brand: 'Lattafa (Maison Alhambra)',
     family: 'Floral Frutal Gourmand',
     intensity: 3,
     longevity: 4,
-    notes: 'Pimienta rosa, bergamota, frutos rojos, rosa, vainilla',
+    notes: 'Pimienta rosa, bergamota, mandarina, frutos rojos, cereza, rosa, heliotropo, vainilla, sándalo, almizcle',
     volume: '80ml',
     stock: 2,
     gallery: [
@@ -316,7 +316,7 @@ const products = [
   {
     id: 30,
     name: "Bade'e Al Oud Amethyst",
-    description: 'Fragancia opulenta dominada por una rosa potente sobre una base de oud y ámbar. Intensa y envolvente, ideal para la noche.',
+    description: 'Fragancia opulenta dominada por una rosa potente sobre una base de oud y ámbar. Intensa y envolvente, ideal para eventos nocturnos.',
     price: 31.99,
     originalPrice: 43.99,
     image: '/images/productos/lattafa_bade_al_oud_amethyst/bottle.png',
@@ -325,7 +325,7 @@ const products = [
     family: 'Oriental Vainilla',
     intensity: 5,
     longevity: 4,
-    notes: 'Pimienta rosa, rosa turca, rosa búlgara, oud, ámbar, vainilla',
+    notes: 'Pimienta rosa, bergamota, rosa turca, rosa búlgara, jazmín, oud, ámbar, vainilla',
     volume: '80ml',
     isNew: true,
     gallery: [
@@ -337,7 +337,7 @@ const products = [
   {
     id: 31,
     name: 'Club de Nuit Woman',
-    description: 'Fragancia femenina elegante con apertura cítrica-afrutada y corazón floral romántico.',
+    description: 'Fragancia femenina elegante con apertura cítrica-afrutada fresca y corazón floral romántico. Muy comparada con Coco Mademoiselle de Chanel por su perfil similar.',
     price: 34.99,
     originalPrice: 47.99,
     image: '/images/productos/armaf_club_de_nuit_woman/bottle.png',
@@ -346,7 +346,7 @@ const products = [
     family: 'Floral Frutal',
     intensity: 3,
     longevity: 4,
-    notes: 'Naranja, pomelo, bergamota, rosa, jazmín, pachulí, vainilla',
+    notes: 'Naranja, pomelo, bergamota, durazno, rosa, jazmín, geranio, lichi, pachulí, vainilla, almizcle, vetiver',
     volume: '100ml',
     gallery: [
       '/images/productos/armaf_club_de_nuit_woman/bottle.png',
@@ -356,8 +356,8 @@ const products = [
   },
   {
     id: 32,
-    name: 'Club de Nuit Imperial',
-    description: 'Versión más sofisticada de la línea Club de Nuit, con rosa turca cremosa envuelta en vainilla e incienso. Lujosa y con gran proyección.',
+    name: 'Club de Nuit Imperial (White Imperiale)',
+    description: 'Versión más sofisticada de la línea Club de Nuit, con rosa turca cremosa envuelta en vainilla e incienso. Lujosa, con gran proyección.',
     price: 36.99,
     originalPrice: 44.99,
     image: '/images/productos/armaf_club_de_nuit_imperial/bottle.png',
@@ -366,7 +366,7 @@ const products = [
     family: 'Floral Amaderado',
     intensity: 4,
     longevity: 4,
-    notes: 'Lichi, bergamota, nuez moscada, rosa turca, vainilla, incienso',
+    notes: 'Lichi, bergamota, nuez moscada, rosa turca, vainilla, almizcle, peonía, cachemira, incienso, cedro',
     volume: '100ml',
     stock: 3,
     gallery: [
@@ -387,7 +387,7 @@ const products = [
     family: 'Floral Frutal Tropical',
     intensity: 3,
     longevity: 3,
-    notes: 'Mango, coco, jazmín, azahar, vainilla',
+    notes: 'Mango, coco, jazmín, azahar, vainilla, cashemira',
     volume: '100ml',
     isNew: true,
     gallery: [
@@ -399,7 +399,7 @@ const products = [
   {
     id: 48,
     name: 'Yara Moi',
-    description: 'Versión más intensa y ambarada de Yara, con dúo floral-frutal en salida y corazón goloso de caramelo y ámbar.',
+    description: 'Versión más intensa y ambarada de Yara ("Yara blanca"), con dúo floral-frutal en salida y corazón goloso de caramelo y ámbar sobre base amaderada.',
     price: 32.99,
     originalPrice: 44.99,
     image: '/images/productos/lattafa_yara_moi/bottle.png',
