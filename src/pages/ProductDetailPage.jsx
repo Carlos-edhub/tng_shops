@@ -178,9 +178,8 @@ export default function ProductDetailPage() {
   const categoryColors = {
     Hombre: { bg: 'rgba(59,130,246,0.12)', text: '#60a5fa', border: 'rgba(59,130,246,0.2)' },
     Mujer: { bg: 'rgba(236,72,153,0.12)', text: '#f472b6', border: 'rgba(236,72,153,0.2)' },
-    Unisex: { bg: 'rgba(245,158,11,0.12)', text: '#fbbf24', border: 'rgba(245,158,11,0.2)' },
   };
-  const cc = categoryColors[product.category] || categoryColors.Unisex;
+  const cc = categoryColors[product.category] || categoryColors.Mujer;
 
   const highlights = product.notes.split(',').length >= 2
     ? [

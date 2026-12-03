@@ -17,7 +17,6 @@ export default function Footer() {
             <Link to="/tienda" className="footer-link" aria-label="Ver todos los productos">Todos los productos</Link>
             <Link to="/categoria/hombre" className="footer-link" aria-label="Perfumes para hombre">Hombre</Link>
             <Link to="/categoria/mujer" className="footer-link" aria-label="Perfumes para mujer">Mujer</Link>
-            <Link to="/categoria/unisex" className="footer-link" aria-label="Perfumes unisex">Unisex</Link>
           </nav>
           <nav className="footer-col" aria-label="Servicios">
             <h4 className="footer-col-title">Servicios</h4>

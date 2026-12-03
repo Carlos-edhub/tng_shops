@@ -51,6 +51,7 @@ export default function Header() {
           <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', padding: '0.5rem 1.5rem 1.5rem' }}>
             <Link to="/" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Inicio</Link>
             <Link to="/tienda" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Tienda</Link>
+            <Link to="/categoria/hombre" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>→ Hombre</Link>
             <Link to="/categoria/mujer" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>→ Mujer</Link>
             <Link to="/blog" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Blog</Link>
             <Link to="/servicios" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Servicios</Link>

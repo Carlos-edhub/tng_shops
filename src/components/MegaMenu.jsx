@@ -5,7 +5,6 @@ import products from '../data/products'
 const categoryMeta = {
   Hombre: { color: '#3b82f6', slug: 'hombre' },
   Mujer: { color: '#ec4899', slug: 'mujer' },
-  Unisex: { color: '#a855f7', slug: 'unisex' },
 }
 
 export default function MegaMenu() {

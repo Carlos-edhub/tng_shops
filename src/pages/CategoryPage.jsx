@@ -6,7 +6,6 @@ import ProductCard from '../components/ProductCard'
 const meta = {
   hombre: { name: 'Hombre', desc: 'Fragancias audaces y sofisticadas para el hombre moderno', color: '#3b82f6' },
   mujer: { name: 'Mujer', desc: 'Aromas elegantes y femeninos que dejan huella', color: '#ec4899' },
-  unisex: { name: 'Unisex', desc: 'Fragancias versátiles para cualquier persona y ocasión', color: '#a855f7' },
 }
 
 export default function CategoryPage() {
