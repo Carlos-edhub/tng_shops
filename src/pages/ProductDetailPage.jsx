@@ -89,21 +89,34 @@ function StarRating({ rating, size = 'md' }) {
   );
 }
 
-/* ===== Helper: pirámide de notas ===== */
+/* ===== Helper: piramide de notas ===== */
 function NotesPyramid({ notes }) {
   const parts = notes.split(',').map((s) => s.trim());
   if (parts.length < 2) return null;
 
-  const layers = parts.length >= 3
-    ? [
-        { label: 'Salida', notes: parts.slice(0, 1).join(', '), size: '30%' },
-        { label: 'Corazón', notes: parts.slice(1, -1).join(', '), size: '35%' },
-        { label: 'Fondo', notes: parts.slice(-1).join(', '), size: '35%' },
-      ]
-    : [
-        { label: 'Salida', notes: parts[0], size: '40%' },
-        { label: 'Fondo', notes: parts[1], size: '60%' },
-      ];
+  // Reparto equilibrado de las notas en 3 capas (Salida / Corazón / Fondo)
+  const splitIntoLayers = (arr) => {
+    const n = arr.length;
+    if (n < 3) return { salida: [arr[0]], corazon: [], fondo: [arr[1]] };
+    const base = Math.floor(n / 3);
+    const rem = n % 3;
+    const salidaCount = base + (rem > 0 ? 1 : 0);
+    const fondoCount = base;
+    const corazonCount = n - salidaCount - fondoCount;
+    return {
+      salida: arr.slice(0, salidaCount),
+      corazon: arr.slice(salidaCount, salidaCount + corazonCount),
+      fondo: arr.slice(-fondoCount),
+    };
+  };
+
+  const { salida, corazon, fondo } = splitIntoLayers(parts);
+
+  const layers = [{ label: 'Salida', notes: salida.join(', '), size: '35%' }];
+  if (corazon.length > 0) {
+    layers.push({ label: 'Corazón', notes: corazon.join(', '), size: '35%' });
+  }
+  layers.push({ label: 'Fondo', notes: fondo.join(', '), size: '35%' });
 
   return (
     <div className="pyramid">
@@ -116,7 +129,6 @@ function NotesPyramid({ notes }) {
     </div>
   );
 }
-
 /* ===== Página de detalle de producto ===== */
 export default function ProductDetailPage() {
   const { id } = useParams();
