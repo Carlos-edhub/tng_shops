@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-const BRANDS = ['Lattafa', 'Armaf'];
-const CATEGORIES = ['Todas', 'Hombre', 'Mujer'];
+const BRANDS = ['Lattafa'];
+const CATEGORIES = ['Todas', 'Mujer'];
 const PRICE_RANGES = [
   { label: 'Cualquier precio', min: 0, max: Infinity },
   { label: 'Hasta 20€', min: 0, max: 20 },

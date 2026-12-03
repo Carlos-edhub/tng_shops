@@ -28,7 +28,7 @@ export default function SEO({ title, description = DEFAULT_DESC, image = '/image
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
 
-      <meta name="theme-color" content="#f59e0b" />
+      <meta name="theme-color" content="#C62828" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 

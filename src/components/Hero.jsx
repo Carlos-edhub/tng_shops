@@ -8,9 +8,8 @@
 
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 
-// Variantes para animación escalonada del texto
 const containerVariants = {
   hidden: {},
   visible: {
@@ -35,19 +34,29 @@ const fadeUp = {
 
 export default function Hero() {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const rafRef = useRef(null);
 
-  // Efecto 3D tilt que sigue al mouse
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const handleMouseMove = (e) => {
-      const rect = document.getElementById('hero-media')?.getBoundingClientRect();
-      if (!rect) return;
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
-      setMousePos({ x, y });
+      if (rafRef.current) return;
+      rafRef.current = requestAnimationFrame(() => {
+        const rect = document.getElementById('hero-media')?.getBoundingClientRect();
+        if (!rect) { rafRef.current = null; return; }
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
+        setMousePos({ x, y });
+        rafRef.current = null;
+      });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   const titleWords = ['Perfumes', 'que', 'enamoran'];
@@ -87,7 +96,7 @@ export default function Hero() {
         >
           <motion.div className="hero-badge" variants={fadeUp}>
             <span className="hero-badge-dot" />
-            Nuevas fragancias 2025
+            Nuevas fragancias 2026
           </motion.div>
 
           <motion.h1 variants={containerVariants}>

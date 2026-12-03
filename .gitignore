@@ -48,3 +48,9 @@ verify_*.py
 # Misc
 *.log
 .git_disabled/
+
+# Copias de seguridad y logs locales
+*.bak
+server_log.txt
+server_err.txt
+

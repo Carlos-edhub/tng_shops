@@ -1,11 +1,5 @@
 import * as React from "react";
 
-/* ----------------------------------------------------------------
- * ScrollReelTestimonials
- *
- * Counter-rotating scroll reel + per-character text rise.
- * ---------------------------------------------------------------- */
-
 const testimonialsData = [
   {
     quote: "Pedido llegó en 48h y el perfume es exactamente lo que buscaba. El aroma dura muchísimo. Repetiré seguro.",
@@ -32,15 +26,14 @@ const testimonialsData = [
 const CELL = 121.33;
 const GAP = 8;
 const STEP = 3 * (CELL + GAP);
-
 const EXIT_MS = 240;
 const SLIDE_MS = 800;
 const EASE_INOUT = "cubic-bezier(0.65,0,0.35,1)";
+const AUTOPLAY_MS = 5000;
 
 const FEATURED_SHADOW =
   "0 1.008px 0.705px -0.563px rgba(0,0,0,0.18), 0 2.389px 1.672px -1.125px rgba(0,0,0,0.17), 0 4.357px 3.05px -1.688px rgba(0,0,0,0.17), 0 7.244px 5.07px -2.25px rgba(0,0,0,0.16), 0 11.698px 8.188px -2.813px rgba(0,0,0,0.15), 0 19.148px 13.404px -3.375px rgba(0,0,0,0.13), 0 32.972px 23.08px -3.938px rgba(0,0,0,0.09), 0 60px 42px -4.5px rgba(0,0,0,0.02), inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(0,0,0,0.6)";
 
-/* Blurred placeholder cell */
 function Cell() {
   return (
     <div
@@ -59,7 +52,6 @@ function Cell() {
   );
 }
 
-/* Featured portrait tile */
 function Featured({ src, alt }) {
   return (
     <div
@@ -87,7 +79,6 @@ function Featured({ src, alt }) {
           objectPosition: 'center 30%',
         }}
       />
-      {/* desaturate overlay */}
       <div
         aria-hidden="true"
         style={{
@@ -99,7 +90,6 @@ function Featured({ src, alt }) {
           pointerEvents: 'none',
         }}
       />
-      {/* diagonal gradient sheen */}
       <div
         aria-hidden="true"
         style={{
@@ -117,7 +107,6 @@ function Featured({ src, alt }) {
   );
 }
 
-/* Per-character text animation */
 function Chars({ text, startIndex, staggerMs }) {
   let idx = startIndex;
   const words = text.split(" ");
@@ -161,9 +150,37 @@ export default function Testimonials() {
   const [mounted, setMounted] = React.useState(false);
   const animating = React.useRef(false);
   const timeouts = React.useRef([]);
-  const autoPlayRef = React.useRef(null);
+  const timerRef = React.useRef(null);
 
   const count = testimonials.length;
+
+  const goTo = React.useCallback((next) => {
+    if (animating.current || next < 0 || next >= count) return;
+    animating.current = true;
+    setIndex(next);
+    setExiting(true);
+
+    timeouts.current.push(
+      setTimeout(() => {
+        setDisplayIndex(next);
+        setExiting(false);
+      }, EXIT_MS)
+    );
+    timeouts.current.push(
+      setTimeout(() => {
+        animating.current = false;
+      }, SLIDE_MS)
+    );
+  }, [count]);
+
+  const startAutoplay = React.useCallback(() => {
+    clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      if (!animating.current) {
+        goTo((index + 1) % count);
+      }
+    }, AUTOPLAY_MS);
+  }, [goTo, index, count]);
 
   React.useEffect(() => {
     const raf = requestAnimationFrame(() =>
@@ -172,83 +189,22 @@ export default function Testimonials() {
     return () => {
       cancelAnimationFrame(raf);
       timeouts.current.forEach(clearTimeout);
+      clearInterval(timerRef.current);
     };
   }, []);
 
-  // Auto-play: cambia cada 5 segundos
   React.useEffect(() => {
-    autoPlayRef.current = setInterval(() => {
-      if (!animating.current) {
-        const next = (index + 1) % count;
-        animating.current = true;
-
-        setIndex(next);
-        setExiting(true);
-
-        timeouts.current.push(
-          setTimeout(() => {
-            setDisplayIndex(next);
-            setExiting(false);
-          }, EXIT_MS)
-        );
-        timeouts.current.push(
-          setTimeout(() => {
-            animating.current = false;
-          }, SLIDE_MS)
-        );
-      }
-    }, 5000);
-
-    return () => clearInterval(autoPlayRef.current);
-  }, [index, count]);
+    startAutoplay();
+    return () => clearInterval(timerRef.current);
+  }, [startAutoplay]);
 
   const paginate = React.useCallback(
     (dir) => {
-      if (animating.current) return;
-      // Reiniciar auto-play al hacer clic en flechas
-      clearInterval(autoPlayRef.current);
-      autoPlayRef.current = setInterval(() => {
-        if (!animating.current) {
-          const next = (index + 1) % count;
-          animating.current = true;
-
-          setIndex(next);
-          setExiting(true);
-
-          timeouts.current.push(
-            setTimeout(() => {
-              setDisplayIndex(next);
-              setExiting(false);
-            }, EXIT_MS)
-          );
-          timeouts.current.push(
-            setTimeout(() => {
-              animating.current = false;
-            }, SLIDE_MS)
-          );
-        }
-      }, 5000);
-
-      const next = index + dir;
-      if (next < 0 || next >= count) return;
-      animating.current = true;
-
-      setIndex(next);
-      setExiting(true);
-
-      timeouts.current.push(
-        setTimeout(() => {
-          setDisplayIndex(next);
-          setExiting(false);
-        }, EXIT_MS)
-      );
-      timeouts.current.push(
-        setTimeout(() => {
-          animating.current = false;
-        }, SLIDE_MS)
-      );
+      clearInterval(timerRef.current);
+      goTo(index + dir);
+      startAutoplay();
     },
-    [index, count]
+    [goTo, index, startAutoplay]
   );
 
   const onKeyDown = (e) => {
@@ -311,7 +267,6 @@ export default function Testimonials() {
           onFocus={(e) => { e.currentTarget.style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,1), 0 0 0 2px var(--accent)'; }}
           onBlur={(e) => { e.currentTarget.style.boxShadow = 'inset 0 2px 0 rgba(255,255,255,1)'; }}
         >
-          {/* Reel section */}
           <div
             aria-hidden="true"
             style={{
@@ -327,7 +282,6 @@ export default function Testimonials() {
             }}
           >
             <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-              {/* Left column */}
               <div
                 style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, willChange: 'transform', ...colStyle(sideY) }}
               >
@@ -336,7 +290,6 @@ export default function Testimonials() {
                 ))}
               </div>
 
-              {/* Middle column */}
               <div
                 style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, willChange: 'transform', ...colStyle(middleY) }}
               >
@@ -349,7 +302,6 @@ export default function Testimonials() {
                 )}
               </div>
 
-              {/* Right column */}
               <div
                 style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, willChange: 'transform', ...colStyle(sideY) }}
               >
@@ -360,16 +312,13 @@ export default function Testimonials() {
             </div>
           </div>
 
-          {/* Content section */}
           <div style={{ display: 'flex', flex: 1, flexDirection: 'column', justifyContent: 'space-between', padding: '1.75rem 1.25rem', minWidth: 0 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
               <svg style={{ display: 'block', width: 48, height: 48, color: 'var(--text-muted)', opacity: 0.4 }} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M4.58 17.32C3.55 16.23 3 15 3 13.01c0-3.5 2.46-6.64 6.03-8.19l.9 1.38c-3.34 1.8-4 4.15-4.25 5.62.54-.28 1.24-.38 1.93-.31 1.8.17 3.23 1.65 3.23 3.49a3.5 3.5 0 0 1-3.5 3.5c-1.07 0-2.1-.49-2.75-1.18zm10 0C13.55 16.23 13 15 13 13.01c0-3.5 2.46-6.64 6.03-8.19l.9 1.38c-3.34 1.8-4 4.15-4.25 5.62.54-.28 1.24-.38 1.93-.31 1.8.17 3.23 1.65 3.23 3.49a3.5 3.5 0 0 1-3.5 3.5c-1.07 0-2.1-.49-2.75-1.18z" />
               </svg>
 
-              {/* Text stage */}
               <div style={{ position: 'relative', width: '100%', maxWidth: 390, overflow: 'hidden' }} aria-live="polite">
-                {/* Invisible sizing copy */}
                 <div aria-hidden="true" style={{ visibility: 'hidden', display: 'flex', flexDirection: 'column', gap: 19, minHeight: 140 }}>
                   <p style={{ margin: 0, fontSize: '1.125rem', fontWeight: 500, lineHeight: 1.3, letterSpacing: '-0.02em', color: 'var(--text)' }}>{current.quote}</p>
                   <p style={{ margin: 0, fontSize: '0.875rem', fontWeight: 500, lineHeight: 1.3, color: 'var(--text-secondary)' }}>{current.author}</p>
@@ -397,7 +346,6 @@ export default function Testimonials() {
               </div>
             </div>
 
-            {/* Controls */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: '1.5rem' }}>
               <button
                 type="button"

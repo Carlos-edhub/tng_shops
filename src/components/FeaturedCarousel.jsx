@@ -2,11 +2,11 @@ import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCartDispatch, CART_ACTIONS } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
-
-const FEATURED_IDS = [11, 1, 21, 3, 12, 23, 14, 30];
+import collections from '../data/collections';
 
 export default function FeaturedCarousel({ products }) {
-  const featured = products.filter((p) => FEATURED_IDS.includes(p.id));
+  const bestSellers = collections.find((c) => c.id === 'best-sellers');
+  const featured = bestSellers ? products.filter(bestSellers.filter) : products.slice(0, 8);
   const scrollRef = useRef(null);
   const [canScrollL, setCanScrollL] = useState(false);
   const [canScrollR, setCanScrollR] = useState(true);
@@ -62,15 +62,10 @@ export default function FeaturedCarousel({ products }) {
 
         <div className="featured-track" ref={scrollRef}>
           {featured.map((product) => {
-            const discount = product.originalPrice ? Math.round((1 - product.price / product.originalPrice) * 100) : 0;
-            const lowStock = product.stock !== undefined && product.stock <= 5;
             return (
               <article key={product.id} className="featured-card">
                 <Link to={`/producto/${product.id}`} className="featured-card-link">
                   <div className="featured-card-media">
-                    {product.isNew && <span className="card-badge card-badge-new">Nuevo</span>}
-                    {discount > 0 && <span className="card-badge card-badge-discount">-{discount}%</span>}
-                    {lowStock && <span className="card-badge card-badge-stock">Quedan {product.stock}</span>}
                     <img src={product.image} alt={product.name} loading="lazy" />
                   </div>
                   <div className="featured-card-brand">{product.brand}</div>

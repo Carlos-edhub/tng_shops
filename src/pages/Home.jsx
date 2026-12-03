@@ -30,8 +30,7 @@ import collections from '../data/collections';
 export default function Home() {
   // Mostrar solo 6 productos destacados en el homepage
   const bestSellers = collections.find((c) => c.id === 'best-sellers');
-  const featuredIds = bestSellers ? bestSellers.filter : (p) => [11, 1, 3, 21, 23, 12].includes(p.id);
-  const featuredProducts = products.filter(featuredIds).slice(0, 6);
+  const featuredProducts = bestSellers ? products.filter(bestSellers.filter).slice(0, 6) : [];
 
   return (
     <>

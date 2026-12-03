@@ -4,12 +4,6 @@ import products from '../data/products'
 
 const ICONS = {
   'best-sellers': '🏆',
-  under25: '💎',
-  nuevos: '✨',
-  ofertas: '🔥',
-  unisex: '♾️',
-  lattafa: '🌙',
-  armaf: '⚡',
 }
 
 export default function CollectionsShowcase() {
